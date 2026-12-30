@@ -65,11 +65,11 @@ class FoundationAuthAndDashboardTest extends TestCase
 
     public function test_user_can_login_with_username(): void
     {
-        $student = User::query()->where('username', 'mahasiswa')->firstOrFail();
+        $student = User::query()->where('username', '20260001')->firstOrFail();
 
         Livewire::test(LoginForm::class)
-            ->set('login', 'mahasiswa')
-            ->set('password', 'password')
+            ->set('login', '20260001')
+            ->set('password', '123456')
             ->call('authenticate')
             ->assertRedirect(route('dashboard'));
 

@@ -13,6 +13,7 @@ use App\Models\Semester;
 use App\Models\StudentClassEnrollment;
 use App\Models\Subject;
 use App\Services\GradeCalculationService;
+use App\Services\LmsNotificationService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -147,7 +148,7 @@ class ExamsManager extends Component
         $this->showFormModal = true;
     }
 
-    public function save(): void
+    public function save(LmsNotificationService $notifier): void
     {
         abort_unless($this->canManageExams(), 403);
 
@@ -179,8 +180,9 @@ class ExamsManager extends Component
             session()->flash('success', 'Jadwal ujian / kuis berhasil diperbarui.');
         } else {
             $validated['created_by'] = Auth::id();
-            Exam::query()->create($validated);
-            session()->flash('success', 'Jadwal ujian / kuis baru berhasil dibuat.');
+            $exam = Exam::query()->create($validated);
+            $notifier->notifyExamScheduled($exam);
+            session()->flash('success', 'Jadwal ujian / kuis baru berhasil dibuat & notifikasi dikirim.');
         }
 
         $this->closeModals();

@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Exam\ReportCardPdfController;
 use App\Http\Controllers\Lms\LmsFileController;
+use App\Http\Controllers\Reports\ReportExportController;
 use App\Livewire\Academic\AcademicHistoriesManager;
 use App\Livewire\Academic\AcademicYearsManager;
 use App\Livewire\Academic\ClassroomsManager;
@@ -14,6 +15,11 @@ use App\Livewire\Academic\StudentEnrollmentsManager;
 use App\Livewire\Academic\StudentsManager;
 use App\Livewire\Academic\SubjectsManager;
 use App\Livewire\Academic\TeachingAssignmentsManager;
+use App\Livewire\Account\PasswordSettings;
+use App\Livewire\Admin\ActivityLogsManager;
+use App\Livewire\Attendance\AttendanceManager;
+use App\Livewire\Calendar\AcademicCalendar;
+use App\Livewire\Communication\AnnouncementsManager;
 use App\Livewire\Exam\ExamResultsDashboard;
 use App\Livewire\Exam\ExamsManager;
 use App\Livewire\Exam\ExamTaker;
@@ -22,6 +28,8 @@ use App\Livewire\Exam\QuestionBankManager;
 use App\Livewire\Exam\ReportCardsManager;
 use App\Livewire\Lms\CourseDetail;
 use App\Livewire\Lms\CoursesIndex;
+use App\Livewire\ParentPortal\ChildOverview;
+use App\Livewire\Reports\AnalyticsReportsCenter;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -47,6 +55,9 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/dashboard', DashboardController::class)
         ->middleware('permission:dashboard.view')
         ->name('dashboard');
+
+    Route::get('/account/password', PasswordSettings::class)
+        ->name('account.password');
 
     /*
     |--------------------------------------------------------------------------
@@ -124,10 +135,49 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::prefix('reports')
         ->name('reports.')
-        ->middleware('permission:courses.view,reports.view,assignments.grade')
+        ->middleware('permission:courses.view,reports.view,assignments.grade,parent.portal')
         ->group(function () {
             Route::get('/', ReportCardsManager::class)->name('index');
             Route::get('/{reportCard}/pdf/preview', [ReportCardPdfController::class, 'preview'])->name('pdf.preview');
             Route::get('/{reportCard}/pdf/download', [ReportCardPdfController::class, 'download'])->name('pdf.download');
         });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Absensi, Kalender Akademik, Komunikasi & Portal Orang Tua
+    |--------------------------------------------------------------------------
+    */
+    Route::get('/attendance', AttendanceManager::class)
+        ->middleware('permission:attendance.view,attendance.manage')
+        ->name('attendance.index');
+
+    Route::get('/calendar', AcademicCalendar::class)
+        ->middleware('permission:calendar.view,calendar.manage')
+        ->name('calendar.index');
+
+    Route::get('/announcements', AnnouncementsManager::class)
+        ->middleware('permission:announcements.view,announcements.manage')
+        ->name('announcements.index');
+
+    Route::get('/parent-portal', ChildOverview::class)
+        ->middleware('permission:parent.portal')
+        ->name('parent.portal');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Pusat Laporan (PDF & Excel) & Log Aktivitas (Audit Trail)
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('reports')
+        ->name('reports.')
+        ->middleware('permission:reports.view')
+        ->group(function () {
+            Route::get('/center', AnalyticsReportsCenter::class)->name('center');
+            Route::get('/export/{type}/pdf', [ReportExportController::class, 'exportPdf'])->name('export.pdf');
+            Route::get('/export/{type}/excel', [ReportExportController::class, 'exportExcel'])->name('export.excel');
+        });
+
+    Route::get('/admin/activity-logs', ActivityLogsManager::class)
+        ->middleware('permission:reports.view,settings.manage')
+        ->name('admin.activity-logs');
 });

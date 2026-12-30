@@ -14,6 +14,7 @@ use App\Models\Staff;
 use App\Models\Student;
 use App\Models\TeachingAssignment;
 use App\Models\User;
+use App\Services\StudentAccountService;
 use Illuminate\Database\Seeder;
 
 class LmsSeeder extends Seeder
@@ -33,6 +34,11 @@ class LmsSeeder extends Seeder
         $nadia = Student::query()->where('nis', '20260001')->first();
         if ($studentUser && $nadia && ! $nadia->user_id) {
             $nadia->update(['user_id' => $studentUser->id]);
+        }
+
+        // Pastikan seluruh siswa lain juga memiliki akun masing-masing (NIS + password awal 123456) yang dibuat oleh Super Admin
+        if ($adminUser) {
+            app(StudentAccountService::class)->provisionMissingForAllStudents($adminUser, StudentAccountService::DEFAULT_PASSWORD);
         }
 
         $colors = ['indigo', 'sky', 'teal', 'slate'];

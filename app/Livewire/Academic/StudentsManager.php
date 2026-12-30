@@ -3,7 +3,9 @@
 namespace App\Livewire\Academic;
 
 use App\Models\Student;
+use App\Services\StudentAccountService;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Livewire\Attributes\Layout;
@@ -31,11 +33,26 @@ class StudentsManager extends Component
 
     public bool $showDeleteModal = false;
 
+    public bool $showAccountModal = false;
+
     public ?int $editingId = null;
 
     public ?int $deletingId = null;
 
+    public ?int $accountStudentId = null;
+
     public ?Student $detailStudent = null;
+
+    // Account provisioning fields (Super Admin only)
+    public bool $create_account_on_store = true;
+
+    public string $account_username = '';
+
+    public string $account_email = '';
+
+    public string $account_password = '';
+
+    public bool $account_is_active = true;
 
     // Form fields
     public string $nis = '';
@@ -169,12 +186,15 @@ class StudentsManager extends Component
         $this->showFormModal = false;
         $this->showDetailModal = false;
         $this->showDeleteModal = false;
+        $this->showAccountModal = false;
         $this->detailStudent = null;
         $this->deletingId = null;
+        $this->accountStudentId = null;
+        $this->reset(['account_username', 'account_email', 'account_password']);
         $this->resetValidation();
     }
 
-    public function save(): void
+    public function save(StudentAccountService $accountService): void
     {
         $validated = $this->validate([
             'nis' => ['required', 'string', 'max:30', Rule::unique('students', 'nis')->ignore($this->editingId)],
@@ -212,12 +232,121 @@ class StudentsManager extends Component
             Student::query()->findOrFail($this->editingId)->update($payload);
             session()->flash('success', 'Data siswa berhasil diperbarui.');
         } else {
-            Student::query()->create($payload);
-            session()->flash('success', 'Data siswa baru berhasil ditambahkan.');
+            $student = Student::query()->create($payload);
+            $actor = Auth::user();
+
+            if ($actor && $actor->isSuperAdmin() && $this->create_account_on_store) {
+                $user = $accountService->provisionForStudent(
+                    $student,
+                    $actor,
+                    $this->account_password !== '' ? $this->account_password : null,
+                    $this->account_username !== '' ? $this->account_username : null,
+                );
+                session()->flash('success', "Data siswa berhasil ditambahkan beserta akun login ({$user->username} / {$user->email}).");
+            } else {
+                session()->flash('success', 'Data siswa baru berhasil ditambahkan.');
+            }
         }
 
         $this->closeModals();
         $this->resetForm();
+    }
+
+    public function openAccountModal(int $studentId): void
+    {
+        $actor = Auth::user();
+        abort_unless($actor && $actor->isSuperAdmin(), 403, 'Hanya Super Admin yang berhak mengelola akun siswa.');
+
+        $student = Student::query()->with('user')->findOrFail($studentId);
+        $this->accountStudentId = $student->id;
+        $this->account_username = $student->user?->username ?? $student->nis;
+        $this->account_email = $student->user?->email ?? ($student->email ?: strtolower($student->nis).'@student.aksentra.ac.id');
+        $this->account_password = $student->user ? '' : StudentAccountService::DEFAULT_PASSWORD;
+        $this->account_is_active = $student->user?->is_active ?? true;
+        $this->resetValidation();
+        $this->showAccountModal = true;
+    }
+
+    public function provisionAccount(StudentAccountService $accountService): void
+    {
+        $actor = Auth::user();
+        abort_unless($actor && $actor->isSuperAdmin(), 403, 'Hanya Super Admin yang berhak mengelola akun siswa.');
+
+        $student = Student::query()->with('user')->findOrFail($this->accountStudentId);
+
+        if (! $student->user) {
+            $this->validate([
+                'account_username' => ['required', 'string', 'max:60', Rule::unique('users', 'username')],
+                'account_email' => ['required', 'email', 'max:150', Rule::unique('users', 'email')],
+                'account_password' => ['required', 'string', 'min:6'],
+            ], [
+                'account_username.unique' => 'Username sudah digunakan akun lain.',
+                'account_email.unique' => 'Email sudah digunakan akun lain.',
+            ]);
+
+            $user = $accountService->provisionForStudent(
+                $student,
+                $actor,
+                $this->account_password,
+                $this->account_username,
+                $this->account_email
+            );
+
+            session()->flash('success', "Akun siswa {$student->full_name} berhasil dibuat (Login NIS: {$user->username}).");
+        } else {
+            $this->validate([
+                'account_username' => ['required', 'string', 'max:60', Rule::unique('users', 'username')->ignore($student->user->id)],
+                'account_email' => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($student->user->id)],
+                'account_password' => ['nullable', 'string', 'min:6'],
+                'account_is_active' => ['boolean'],
+            ], [
+                'account_username.unique' => 'Username sudah digunakan akun lain.',
+                'account_email.unique' => 'Email sudah digunakan akun lain.',
+            ]);
+
+            $accountService->updateAccount(
+                $student,
+                $actor,
+                $this->account_username,
+                $this->account_email,
+                $this->account_password !== '' ? $this->account_password : null,
+                $this->account_is_active
+            );
+
+            session()->flash('success', "Akun login siswa {$student->full_name} berhasil diperbarui.");
+        }
+
+        $this->closeModals();
+    }
+
+    public function resetToDefaultPassword(int $studentId, StudentAccountService $accountService): void
+    {
+        $actor = Auth::user();
+        abort_unless($actor && $actor->isSuperAdmin(), 403, 'Hanya Super Admin yang berhak mereset kata sandi akun siswa.');
+
+        $student = Student::query()->with('user')->findOrFail($studentId);
+        $accountService->resetPassword($student, $actor, StudentAccountService::DEFAULT_PASSWORD);
+        session()->flash('success', "Kata sandi akun siswa {$student->full_name} berhasil direset ke default (123456).");
+    }
+
+    public function toggleStudentAccountActive(int $studentId, StudentAccountService $accountService): void
+    {
+        $actor = Auth::user();
+        abort_unless($actor && $actor->isSuperAdmin(), 403, 'Hanya Super Admin yang berhak mengubah status akun siswa.');
+
+        $student = Student::query()->with('user')->findOrFail($studentId);
+        $isActive = $accountService->toggleActive($student, $actor);
+
+        session()->flash('success', 'Akun login siswa '.$student->full_name.' kini '.($isActive ? 'Aktif' : 'Nonaktif').'.');
+    }
+
+    public function provisionAllMissingAccounts(StudentAccountService $accountService): void
+    {
+        $actor = Auth::user();
+        abort_unless($actor && $actor->isSuperAdmin(), 403, 'Hanya Super Admin yang berhak membuat akun siswa.');
+
+        $count = $accountService->provisionMissingForAllStudents($actor, StudentAccountService::DEFAULT_PASSWORD);
+        session()->flash('success', "Berhasil membuatkan akun login untuk {$count} siswa (login pakai NIS, sandi awal 123456).");
     }
 
     public function delete(): void
@@ -254,6 +383,7 @@ class StudentsManager extends Component
     public function render(): View
     {
         $students = Student::query()
+            ->with('user')
             ->when($this->search !== '', function ($query) {
                 $term = '%'.$this->search.'%';
                 $query->where(function ($q) use ($term) {
@@ -277,9 +407,16 @@ class StudentsManager extends Component
             ->orderByDesc('admission_year')
             ->pluck('admission_year');
 
+        $accountStudent = $this->accountStudentId
+            ? Student::query()->with('user')->find($this->accountStudentId)
+            : null;
+
         return view('livewire.academic.students-manager', [
             'students' => $students,
             'admissionYears' => $admissionYears,
+            'isSuperAdmin' => (bool) Auth::user()?->isSuperAdmin(),
+            'missingAccountCount' => Student::query()->whereNull('user_id')->count(),
+            'accountStudent' => $accountStudent,
         ]);
     }
 }

@@ -3,7 +3,7 @@
         {{-- Email / Username --}}
         <div>
             <label for="login" class="block text-sm font-medium text-slate-700 mb-1.5">
-                Email atau Username
+                Email, Username, atau NIS
             </label>
             <div class="relative">
                 <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
@@ -17,7 +17,7 @@
                     wire:model.blur="login"
                     autocomplete="username"
                     autofocus
-                    placeholder="nama@aksentra.ac.id atau username"
+                    placeholder="nama@aksentra.ac.id, username, atau NIS siswa"
                     class="block w-full rounded-xl border bg-white py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs transition focus:outline-none focus:ring-2 {{ $errors->has('login') ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-200 focus:border-aksentra-500 focus:ring-aksentra-500/20' }}"
                 >
             </div>
@@ -107,18 +107,20 @@
             </p>
             <div class="grid grid-cols-2 gap-2">
                 @foreach ([
-                    ['label' => 'Super Admin', 'email' => 'admin@aksentra.ac.id'],
-                    ['label' => 'Admin Akademik', 'email' => 'akademik@aksentra.ac.id'],
-                    ['label' => 'Dosen / Pengajar', 'email' => 'dosen@aksentra.ac.id'],
-                    ['label' => 'Mahasiswa', 'email' => 'mahasiswa@aksentra.ac.id'],
+                    ['label' => 'Administrator', 'login' => 'admin@aksentra.ac.id', 'pass' => 'password'],
+                    ['label' => 'Kepala Sekolah', 'login' => 'kepsek@aksentra.ac.id', 'pass' => 'password'],
+                    ['label' => 'Guru / Pengajar', 'login' => 'dosen@aksentra.ac.id', 'pass' => 'password'],
+                    ['label' => 'Siswa (NIS)', 'login' => '20260001', 'pass' => '123456'],
+                    ['label' => 'Orang Tua', 'login' => 'orangtua@aksentra.ac.id', 'pass' => 'password'],
+                    ['label' => 'Admin Akademik', 'login' => 'akademik@aksentra.ac.id', 'pass' => 'password'],
                 ] as $demo)
                     <button
                         type="button"
-                        wire:click="fillDemoAccount('{{ $demo['email'] }}')"
+                        wire:click="fillDemoAccount('{{ $demo['login'] }}', '{{ $demo['pass'] }}')"
                         class="text-left rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-2 hover:border-aksentra-200 hover:bg-aksentra-50/50 transition cursor-pointer"
                     >
                         <div class="text-xs font-semibold text-slate-700">{{ $demo['label'] }}</div>
-                        <div class="text-[11px] text-slate-500 truncate">{{ $demo['email'] }}</div>
+                        <div class="text-[11px] text-slate-500 truncate">{{ $demo['login'] }}</div>
                     </button>
                 @endforeach
             </div>

@@ -34,9 +34,18 @@ class ReportCardPdfController extends Controller
 
         $isManager = $user->isSuperAdmin()
             || $user->hasRole(Role::ACADEMIC_ADMIN)
+            || $user->hasRole(Role::PRINCIPAL)
             || $user->hasPermission('assignments.grade');
 
         if ($isManager) {
+            return;
+        }
+
+        // Parent linked to this student can download published report card
+        if ($user->hasRole(Role::PARENT)) {
+            $isLinkedChild = $user->children()->where('students.id', $reportCard->student_id)->exists();
+            abort_unless($isLinkedChild && $reportCard->is_published, 403, 'Anda hanya dapat mengakses rapor anak yang terhubung dengan akun Anda.');
+
             return;
         }
 

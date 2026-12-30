@@ -24,14 +24,14 @@ class LoginForm extends Component
 
     public bool $showPassword = false;
 
-    public function fillDemoAccount(string $email): void
+    public function fillDemoAccount(string $identifier, string $password = 'password'): void
     {
         if (! app()->isLocal()) {
             return;
         }
 
-        $this->login = $email;
-        $this->password = 'password';
+        $this->login = $identifier;
+        $this->password = $password;
         $this->resetValidation();
     }
 
@@ -50,9 +50,11 @@ class LoginForm extends Component
         }
 
         $identifier = trim($this->login);
-        $field = filter_var($identifier, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
-
-        $user = User::query()->where($field, $identifier)->first();
+        $user = User::query()
+            ->where('email', $identifier)
+            ->orWhere('username', $identifier)
+            ->orWhere('identity_number', $identifier)
+            ->first();
 
         if ($user && ! $user->is_active) {
             throw ValidationException::withMessages([
@@ -60,7 +62,9 @@ class LoginForm extends Component
             ]);
         }
 
-        if (! Auth::attempt([$field => $identifier, 'password' => $this->password], $this->remember)) {
+        $authenticated = $user && Auth::attempt(['email' => $user->email, 'password' => $this->password], $this->remember);
+
+        if (! $authenticated) {
             RateLimiter::hit($throttleKey, 60);
 
             throw ValidationException::withMessages([

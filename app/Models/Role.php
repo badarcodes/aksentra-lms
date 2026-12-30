@@ -16,9 +16,13 @@ class Role extends Model
 
     public const ACADEMIC_ADMIN = 'academic-admin';
 
+    public const PRINCIPAL = 'principal';
+
     public const INSTRUCTOR = 'instructor';
 
     public const STUDENT = 'student';
+
+    public const PARENT = 'parent';
 
     /**
      * @return array<string, string>

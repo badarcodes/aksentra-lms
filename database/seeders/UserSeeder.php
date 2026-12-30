@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class UserSeeder extends Seeder
 {
     /**
-     * Seed default AKSENTRA foundation accounts.
+     * Seed default AKSENTRA foundation accounts for all roles.
      */
     public function run(): void
     {
@@ -22,6 +22,15 @@ class UserSeeder extends Seeder
                 'phone' => '081100000001',
                 'password' => 'password',
                 'role' => Role::SUPER_ADMIN,
+            ],
+            [
+                'name' => 'Drs. Ahmad Fauzi, M.M',
+                'username' => 'kepsek',
+                'email' => 'kepsek@aksentra.ac.id',
+                'identity_number' => 'KSK-0001',
+                'phone' => '081100000005',
+                'password' => 'password',
+                'role' => Role::PRINCIPAL,
             ],
             [
                 'name' => 'Rina Kusuma, M.Kom',
@@ -42,13 +51,22 @@ class UserSeeder extends Seeder
                 'role' => Role::INSTRUCTOR,
             ],
             [
-                'name' => 'Nadia Pratama',
-                'username' => 'mahasiswa',
+                'name' => 'Nadia Pratama Putri',
+                'username' => '20260001',
                 'email' => 'mahasiswa@aksentra.ac.id',
-                'identity_number' => 'MHS-2026001',
+                'identity_number' => '20260001',
                 'phone' => '081100000004',
-                'password' => 'password',
+                'password' => '123456',
                 'role' => Role::STUDENT,
+            ],
+            [
+                'name' => 'Agus Pratama (Orang Tua)',
+                'username' => 'orangtua',
+                'email' => 'orangtua@aksentra.ac.id',
+                'identity_number' => 'ORT-2026001',
+                'phone' => '081300010001',
+                'password' => 'password',
+                'role' => Role::PARENT,
             ],
         ];
 

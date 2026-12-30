@@ -1,58 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AKSENTRA — Academic Management & Learning Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**AKSENTRA** adalah platform manajemen akademik dan Learning Management System (LMS) terintegrasi yang dibangun dengan **Laravel 13**, **Livewire 4**, **Tailwind CSS v4**, dan **MySQL**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Ringkasan Modul
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Fondasi, Autentikasi & RBAC**
+   - Login fleksibel menggunakan **Email, Username, atau NIS** (siswa login dengan **NIS** & sandi awal `123456`, dapat mengganti kata sandi mandiri di `/account/password`).
+   - Role & Permission (`super-admin`, `academic-admin`, `principal`, `instructor`, `student`, `parent`) terintegrasi dengan middleware dan Laravel `Gate`.
+   - 5 Dashboard khusus sesuai peran: **Administrator**, **Kepala Sekolah**, **Guru / Pengajar**, **Siswa**, dan **Orang Tua / Wali**.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. **Master Data & Manajemen Akademik (10 Modul)**
+   - Data Siswa (NIS, NISN, identitas, alamat, kontak, orang tua/wali, serta **pembuatan & pengelolaan akun siswa khusus Super Admin**), Data Guru & Tendik, Kelas & Rombongan Belajar, Mata Pelajaran, Tahun Ajaran & Semester, Kurikulum, Pembagian Siswa ke Kelas, Penempatan Guru pada Mapel & Kelas, Pengelolaan Wali Kelas, dan Riwayat Akademik Siswa.
 
-## Learning Laravel
+3. **Learning Management System (LMS)**
+   - Kelas online terhubung dengan data akademik, materi terstruktur per **Bab & Pertemuan** (PDF, Word, PowerPoint, Gambar, Video) dengan upload/download berkas privat & tervalidasi, tugas & penilaian guru, forum diskusi, komentar materi/tugas, progres belajar siswa, status materi sudah/belum dipelajari, dan notifikasi real-time di navbar.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+4. **Ujian, Kuis, Penilaian & Rapor PDF**
+   - Bank soal (Pilihan Ganda & Esai), jadwal & durasi ujian, pengacakan soal & opsi jawaban, halaman pengerjaan ujian siswa dengan **auto-save berkala** dan validasi waktu/kelas ketat, auto-grading pilihan ganda, penilaian manual esai oleh guru, dashboard hasil ujian, pengaturan bobot penilaian (total 100%), pengolahan nilai akhir, serta **cetak & unduh Rapor PDF**.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+5. **Absensi, Kalender Akademik, Komunikasi & Portal Orang Tua**
+   - Absensi siswa harian, absensi pertemuan mata pelajaran, absensi guru, dan rekap absensi per siswa/kelas/guru/periode.
+   - Kalender akademik bulanan interaktif (kegiatan, hari libur, agenda akademik, dan jadwal ujian otomatis) serta Pengumuman Sekolah dengan notifikasi otomatis.
+   - **Portal Orang Tua** dengan isolasi akses ketat hanya untuk anak yang terhubung dengan akunnya.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+6. **Pusat Laporan (PDF & Excel), Audit Trail & Keamanan Produksi**
+   - Pusat Laporan terpadu (Akademik, Absensi, Penilaian, Aktivitas LMS) dengan ekspor **PDF** dan **Excel (`.xls`)**.
+   - Log aktivitas pengguna & riwayat perubahan data (`activity_logs`) untuk login, logout, CRUD data penting, dan ekspor laporan.
+   - Security headers middleware (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) dan indeks performa database.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi Lokal
 
-```bash
-composer require laravel/boost --dev
+```powershell
+# 1. Instal dependensi PHP & frontend
+composer install
+npm install
 
-php artisan boost:install
+# 2. Salin konfigurasi lingkungan & sesuaikan MySQL
+copy .env.example .env
+php artisan key:generate
+
+# 3. Buat database MySQL `aksentra_lms`, lalu jalankan migrasi & seeder
+php artisan migrate:fresh --seed
+
+# 4. Build aset Tailwind CSS v4 & Vite
+npm run build
+
+# 5. Jalankan server lokal
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Akun Uji Bawaan
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Peran | Login (Email / NIS) | Password Awal |
+| :--- | :--- | :--- |
+| Administrator (Super Admin) | `admin@aksentra.ac.id` | `password` |
+| Kepala Sekolah | `kepsek@aksentra.ac.id` | `password` |
+| Admin Akademik | `akademik@aksentra.ac.id` | `password` |
+| Guru / Pengajar | `dosen@aksentra.ac.id` | `password` |
+| Siswa (Nadia Pratama Putri) | `20260001` (NIS) | `123456` |
+| Siswa Lainnya | `20260002`, `20260003`, `20250011`, `20250012` | `123456` |
+| Orang Tua / Wali | `orangtua@aksentra.ac.id` | `password` |
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Pengujian Otomatis
 
-## Security Vulnerabilities
+```powershell
+php artisan test
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Deployment Produksi
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Lihat panduan lengkap di [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) dan gunakan [.env.production.example](.env.production.example) serta [deploy.sh](deploy.sh).
