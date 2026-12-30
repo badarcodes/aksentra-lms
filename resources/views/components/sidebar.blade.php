@@ -49,7 +49,8 @@
                         @foreach ($visibleItems as $item)
                             @php
                                 $isPlanned = (bool) ($item['planned'] ?? false);
-                                $isActive = ! $isPlanned && ! empty($item['route']) && request()->routeIs($item['route']);
+                                $routePattern = ($item['route'] ?? '') === 'lms.courses.index' ? 'lms.courses.*' : ($item['route'] ?? '');
+                                $isActive = ! $isPlanned && ! empty($item['route']) && request()->routeIs($routePattern);
                             @endphp
 
                             <li>

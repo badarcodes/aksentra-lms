@@ -4,7 +4,7 @@ return [
     'name' => 'AKSENTRA',
     'full_name' => 'Academic Management & Learning Management System',
     'tagline' => 'Terpadu, Terukur, dan Siap Berkembang',
-    'version' => '1.1.0-academic',
+    'version' => '1.2.0-lms',
     'academic_year' => '2026/2027',
     'semester' => 'Ganjil',
 
@@ -105,18 +105,11 @@ return [
             'group' => 'Pembelajaran (LMS)',
             'items' => [
                 [
-                    'label' => 'Kelas & Materi LMS',
-                    'route' => null,
+                    'label' => 'Kelas Online (LMS)',
+                    'route' => 'lms.courses.index',
                     'icon' => 'book',
                     'permission' => 'courses.view',
-                    'planned' => true,
-                ],
-                [
-                    'label' => 'Tugas & Penilaian',
-                    'route' => null,
-                    'icon' => 'clipboard',
-                    'permission' => 'assignments.view',
-                    'planned' => true,
+                    'planned' => false,
                 ],
             ],
         ],

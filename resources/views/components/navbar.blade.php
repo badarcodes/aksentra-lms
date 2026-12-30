@@ -32,6 +32,9 @@
             <span>TA {{ config('aksentra.academic_year') }} · {{ config('aksentra.semester') }}</span>
         </div>
 
+        {{-- LMS Notification Bell --}}
+        <livewire:lms.notification-bell />
+
         {{-- User Profile Menu --}}
         <div class="relative" x-data="{ open: false }" @click.outside="open = false">
             <button
