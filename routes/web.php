@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Exam\ReportCardPdfController;
 use App\Http\Controllers\Lms\LmsFileController;
 use App\Livewire\Academic\AcademicHistoriesManager;
 use App\Livewire\Academic\AcademicYearsManager;
@@ -13,6 +14,12 @@ use App\Livewire\Academic\StudentEnrollmentsManager;
 use App\Livewire\Academic\StudentsManager;
 use App\Livewire\Academic\SubjectsManager;
 use App\Livewire\Academic\TeachingAssignmentsManager;
+use App\Livewire\Exam\ExamResultsDashboard;
+use App\Livewire\Exam\ExamsManager;
+use App\Livewire\Exam\ExamTaker;
+use App\Livewire\Exam\GradingManager;
+use App\Livewire\Exam\QuestionBankManager;
+use App\Livewire\Exam\ReportCardsManager;
 use App\Livewire\Lms\CourseDetail;
 use App\Livewire\Lms\CoursesIndex;
 use Illuminate\Support\Facades\Auth;
@@ -86,5 +93,41 @@ Route::middleware(['auth', 'active'])->group(function () {
                 ->name('files.assignments.download');
             Route::get('/files/submissions/{submission}/download', [LmsFileController::class, 'downloadSubmission'])
                 ->name('files.submissions.download');
+        });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Ujian, Kuis, Penilaian & Rapor
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('exams')->name('exams.')->group(function () {
+        Route::get('/question-banks', QuestionBankManager::class)
+            ->middleware('permission:courses.manage')
+            ->name('question-banks');
+
+        Route::get('/', ExamsManager::class)
+            ->middleware('permission:courses.view,courses.manage')
+            ->name('index');
+
+        Route::get('/results', ExamResultsDashboard::class)
+            ->middleware('permission:courses.view,assignments.grade')
+            ->name('results');
+
+        Route::get('/{exam}/take', ExamTaker::class)
+            ->middleware('permission:assignments.submit')
+            ->name('take');
+    });
+
+    Route::get('/grading', GradingManager::class)
+        ->middleware('permission:assignments.grade')
+        ->name('grading.index');
+
+    Route::prefix('reports')
+        ->name('reports.')
+        ->middleware('permission:courses.view,reports.view,assignments.grade')
+        ->group(function () {
+            Route::get('/', ReportCardsManager::class)->name('index');
+            Route::get('/{reportCard}/pdf/preview', [ReportCardPdfController::class, 'preview'])->name('pdf.preview');
+            Route::get('/{reportCard}/pdf/download', [ReportCardPdfController::class, 'download'])->name('pdf.download');
         });
 });

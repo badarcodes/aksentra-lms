@@ -4,7 +4,7 @@ return [
     'name' => 'AKSENTRA',
     'full_name' => 'Academic Management & Learning Management System',
     'tagline' => 'Terpadu, Terukur, dan Siap Berkembang',
-    'version' => '1.2.0-lms',
+    'version' => '1.3.0-assessment',
     'academic_year' => '2026/2027',
     'semester' => 'Ganjil',
 
@@ -107,6 +107,46 @@ return [
                 [
                     'label' => 'Kelas Online (LMS)',
                     'route' => 'lms.courses.index',
+                    'icon' => 'book',
+                    'permission' => 'courses.view',
+                    'planned' => false,
+                ],
+            ],
+        ],
+        [
+            'group' => 'Ujian, Penilaian & Rapor',
+            'items' => [
+                [
+                    'label' => 'Bank Soal',
+                    'route' => 'exams.question-banks',
+                    'icon' => 'layers',
+                    'permission' => 'courses.manage',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Ujian & Kuis',
+                    'route' => 'exams.index',
+                    'icon' => 'clock',
+                    'permission' => 'courses.view',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Hasil Ujian',
+                    'route' => 'exams.results',
+                    'icon' => 'clipboard',
+                    'permission' => 'courses.view',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Penilaian & Bobot',
+                    'route' => 'grading.index',
+                    'icon' => 'academic-cap',
+                    'permission' => 'assignments.grade',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Rapor Siswa (PDF)',
+                    'route' => 'reports.index',
                     'icon' => 'book',
                     'permission' => 'courses.view',
                     'planned' => false,

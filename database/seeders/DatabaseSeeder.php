@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             AcademicMasterSeeder::class,
             LmsSeeder::class,
+            ExamAndGradingSeeder::class,
         ]);
     }
 }
