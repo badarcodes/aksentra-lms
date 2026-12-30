@@ -26,10 +26,10 @@
             <div class="shrink-0 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left md:text-right backdrop-blur-xs">
                 <div class="text-[11px] uppercase tracking-wider text-slate-400">Periode Aktif</div>
                 <div class="mt-0.5 text-sm font-semibold text-white">
-                    TA {{ config('aksentra.academic_year') }} &middot; {{ config('aksentra.semester') }}
+                    TA {{ $activeYear?->name ?? config('aksentra.academic_year') }} &middot; {{ $activeSemester ? ucfirst($activeSemester->type) : config('aksentra.semester') }}
                 </div>
                 <div class="mt-1 text-xs text-emerald-300">
-                    Database MySQL Terhubung
+                    {{ $stats['total_teaching_assignments'] }} Penugasan Mengajar Aktif
                 </div>
             </div>
         </div>
@@ -37,63 +37,63 @@
 
     {{-- Summary KPI Cards --}}
     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <a href="{{ route('academic.students') }}" class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs hover:border-aksentra-200 transition block">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-500">Total Siswa</span>
+                <span class="h-9 w-9 rounded-xl bg-aksentra-50 text-aksentra-600 flex items-center justify-center">
+                    <x-nav-icon name="academic-cap" class="h-4 w-4" />
+                </span>
+            </div>
+            <div class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
+                {{ $stats['total_students'] }}
+            </div>
+            <p class="mt-1 text-xs text-slate-500">
+                <span class="font-medium text-emerald-600">{{ $stats['active_students'] }} siswa aktif</span> terdaftar
+            </p>
+        </a>
+
+        <a href="{{ route('academic.staff') }}" class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs hover:border-aksentra-200 transition block">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-500">Guru &amp; Tendik</span>
+                <span class="h-9 w-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                    <x-nav-icon name="briefcase" class="h-4 w-4" />
+                </span>
+            </div>
+            <div class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
+                {{ $stats['total_staff'] }}
+            </div>
+            <p class="mt-1 text-xs text-slate-500">
+                {{ $stats['total_teachers'] }} guru &middot; {{ $stats['total_staff'] - $stats['total_teachers'] }} tenaga kependidikan
+            </p>
+        </a>
+
+        <a href="{{ route('academic.classrooms') }}" class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs hover:border-aksentra-200 transition block">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-slate-500">Kelas &amp; Rombel</span>
+                <span class="h-9 w-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+                    <x-nav-icon name="building" class="h-4 w-4" />
+                </span>
+            </div>
+            <div class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
+                {{ $stats['total_classrooms'] }}
+            </div>
+            <p class="mt-1 text-xs text-slate-500">
+                {{ $stats['total_subjects'] }} mata pelajaran aktif
+            </p>
+        </a>
+
         <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Total Pengguna</span>
-                <span class="h-9 w-9 rounded-xl bg-aksentra-50 text-aksentra-600 flex items-center justify-center">
-                    <x-nav-icon name="users" class="h-4 w-4" />
+                <span class="text-xs font-medium text-slate-500">RBAC &amp; Akun Sistem</span>
+                <span class="h-9 w-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <x-nav-icon name="shield" class="h-4 w-4" />
                 </span>
             </div>
             <div class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
                 {{ $stats['total_users'] }}
             </div>
             <p class="mt-1 text-xs text-slate-500">
-                <span class="font-medium text-emerald-600">{{ $stats['active_users'] }} aktif</span> terdaftar di sistem
-            </p>
-        </div>
-
-        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Role Sistem</span>
-                <span class="h-9 w-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
-                    <x-nav-icon name="shield" class="h-4 w-4" />
-                </span>
-            </div>
-            <div class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
-                {{ $stats['total_roles'] }}
-            </div>
-            <p class="mt-1 text-xs text-slate-500">
-                Peran inti siap pakai (RBAC)
-            </p>
-        </div>
-
-        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Permission Terdaftar</span>
-                <span class="h-9 w-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
-                    <x-nav-icon name="clipboard" class="h-4 w-4" />
-                </span>
-            </div>
-            <div class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
-                {{ $stats['total_permissions'] }}
-            </div>
-            <p class="mt-1 text-xs text-slate-500">
-                Izin granular lintas modul
-            </p>
-        </div>
-
-        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-slate-500">Status Fondasi</span>
-                <span class="h-9 w-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                    <x-nav-icon name="home" class="h-4 w-4" />
-                </span>
-            </div>
-            <div class="mt-3 text-lg font-semibold tracking-tight text-slate-900">
-                Laravel {{ app()->version() }}
-            </div>
-            <p class="mt-1 text-xs text-slate-500">
-                Livewire + Tailwind CSS v4 + MySQL
+                {{ $stats['total_roles'] }} role &middot; {{ $stats['total_permissions'] }} permission
             </p>
         </div>
     </section>

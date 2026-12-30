@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — {{ config('aksentra.name') }}</title>
+    <title>{{ $title ?? trim($__env->yieldContent('title', 'Dashboard')) }} — {{ config('aksentra.name') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
@@ -26,9 +26,10 @@
 
         {{-- Main Shell --}}
         <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
-            <x-navbar :title="$pageTitle ?? trim($__env->yieldContent('page-title', 'Dashboard'))" />
+            <x-navbar :title="$title ?? $pageTitle ?? trim($__env->yieldContent('page-title', 'Dashboard'))" />
 
             <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8 max-w-7xl w-full mx-auto">
+                {{ $slot ?? '' }}
                 @yield('content')
             </main>
 

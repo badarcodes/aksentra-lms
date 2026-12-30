@@ -4,18 +4,10 @@ return [
     'name' => 'AKSENTRA',
     'full_name' => 'Academic Management & Learning Management System',
     'tagline' => 'Terpadu, Terukur, dan Siap Berkembang',
-    'version' => '1.0.0-foundation',
+    'version' => '1.1.0-academic',
     'academic_year' => '2026/2027',
     'semester' => 'Ganjil',
 
-    /*
-    |--------------------------------------------------------------------------
-    | Navigation Structure (Foundation)
-    |--------------------------------------------------------------------------
-    | Menyiapkan struktur menu utama AKSENTRA. Item dengan `route` aktif akan
-    | dapat diakses langsung, sedangkan item dengan `planned` => true menjadi
-    | penanda kesiapan modul untuk tahap pengembangan berikutnya.
-    */
     'navigation' => [
         [
             'group' => 'Utama',
@@ -30,28 +22,82 @@ return [
             ],
         ],
         [
+            'group' => 'Master Data',
+            'items' => [
+                [
+                    'label' => 'Data Siswa',
+                    'route' => 'academic.students',
+                    'icon' => 'academic-cap',
+                    'permission' => 'academic.manage',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Guru & Tendik',
+                    'route' => 'academic.staff',
+                    'icon' => 'briefcase',
+                    'permission' => 'academic.manage',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Kelas & Rombel',
+                    'route' => 'academic.classrooms',
+                    'icon' => 'building',
+                    'permission' => 'academic.manage',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Mata Pelajaran',
+                    'route' => 'academic.subjects',
+                    'icon' => 'book',
+                    'permission' => 'academic.manage',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Tahun Ajaran & Semester',
+                    'route' => 'academic.academic-years',
+                    'icon' => 'calendar',
+                    'permission' => 'academic.manage',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Kurikulum',
+                    'route' => 'academic.curricula',
+                    'icon' => 'layers',
+                    'permission' => 'academic.manage',
+                    'planned' => false,
+                ],
+            ],
+        ],
+        [
             'group' => 'Manajemen Akademik',
             'items' => [
                 [
-                    'label' => 'Tahun Akademik',
-                    'route' => null,
-                    'icon' => 'calendar',
+                    'label' => 'Pembagian Kelas Siswa',
+                    'route' => 'academic.enrollments',
+                    'icon' => 'users',
                     'permission' => 'academic.manage',
-                    'planned' => true,
+                    'planned' => false,
                 ],
                 [
-                    'label' => 'Program & Kelas',
-                    'route' => null,
-                    'icon' => 'building',
+                    'label' => 'Penempatan Guru',
+                    'route' => 'academic.teaching-assignments',
+                    'icon' => 'clipboard',
                     'permission' => 'academic.manage',
-                    'planned' => true,
+                    'planned' => false,
                 ],
                 [
-                    'label' => 'Jadwal Perkuliahan',
-                    'route' => null,
-                    'icon' => 'clock',
+                    'label' => 'Wali Kelas',
+                    'route' => 'academic.homeroom-assignments',
+                    'icon' => 'user-check',
+                    'permission' => 'academic.manage',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Riwayat Akademik',
+                    'route' => 'academic.academic-histories',
+                    'icon' => 'history',
                     'permission' => 'academic.view',
-                    'planned' => true,
+                    'planned' => false,
                 ],
             ],
         ],
@@ -59,7 +105,7 @@ return [
             'group' => 'Pembelajaran (LMS)',
             'items' => [
                 [
-                    'label' => 'Mata Kuliah / Kursus',
+                    'label' => 'Kelas & Materi LMS',
                     'route' => null,
                     'icon' => 'book',
                     'permission' => 'courses.view',
