@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\SchoolProfile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -98,7 +99,7 @@ class SchoolSettingsManager extends Component
             'logo.max' => 'Ukuran berkas logo maksimal 2 MB.',
         ]);
 
-        $profile = SchoolProfile::current();
+        $profile = SchoolProfile::query()->first() ?? SchoolProfile::query()->create(SchoolProfile::defaults());
         unset($validated['logo']);
 
         $payload = collect($validated)->map(fn ($v) => $v === '' ? null : $v)->all();
@@ -111,7 +112,8 @@ class SchoolSettingsManager extends Component
             $this->logo = null;
         }
 
-        $profile->fill($payload)->save();
+        $profile->update($payload);
+        Cache::forget(SchoolProfile::CACHE_KEY);
 
         $this->dispatch('swal:popup',
             icon: 'success',
@@ -125,10 +127,11 @@ class SchoolSettingsManager extends Component
     {
         abort_unless(Auth::user()?->isSuperAdmin(), 403);
 
-        $profile = SchoolProfile::current();
-        if ($profile->logo_path) {
+        $profile = SchoolProfile::query()->first();
+        if ($profile?->logo_path) {
             Storage::disk('public')->delete($profile->logo_path);
             $profile->update(['logo_path' => null]);
+            Cache::forget(SchoolProfile::CACHE_KEY);
         }
 
         $this->logo = null;

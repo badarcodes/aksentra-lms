@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Masuk') — {{ $school->school_name }} ({{ config('aksentra.name') }})</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <title>@yield('title', 'Masuk') — {{ $school->school_name }}</title>
+    <link rel="icon" href="{{ $school->logoUrl() ?: asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
@@ -59,8 +59,8 @@
             </div>
 
             <div class="relative z-10 flex items-center justify-between text-xs text-slate-400 border-t border-white/10 pt-6">
-                <span>&copy; {{ date('Y') }} {{ config('aksentra.name') }}. Seluruh hak cipta dilindungi.</span>
-                <span>v{{ config('aksentra.version') }}</span>
+                <span>&copy; {{ date('Y') }} {{ $school->school_name }}. Seluruh hak cipta dilindungi.</span>
+                <span>{{ config('aksentra.name') }} v{{ config('aksentra.version') }}</span>
             </div>
         </div>
 
