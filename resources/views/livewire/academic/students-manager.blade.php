@@ -3,29 +3,42 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
             <h2 class="text-lg font-semibold text-slate-900">Data Siswa</h2>
-            <p class="text-xs text-slate-500">Kelola NIS, NISN, identitas lengkap, kontak, alamat, dan informasi orang tua siswa.</p>
+            <p class="text-xs text-slate-500">Kelola NIS, NISN, identitas lengkap, kontak, alamat, orang tua, dan akun login siswa.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-            @if ($isSuperAdmin && $missingAccountCount > 0)
-                <button
-                    type="button"
-                    wire:click="provisionAllMissingAccounts"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl border border-aksentra-200 bg-aksentra-50 px-4 py-2.5 text-xs font-semibold text-aksentra-700 hover:bg-aksentra-100 transition cursor-pointer"
-                >
-                    <span>Buatkan Akun Semua Siswa ({{ $missingAccountCount }})</span>
-                </button>
-            @endif
-            <button
-                type="button"
-                wire:click="openCreate"
-                class="inline-flex items-center justify-center gap-2 rounded-xl bg-aksentra-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-aksentra-800 transition cursor-pointer"
-            >
-                <span>+ Tambah Siswa</span>
-            </button>
-        </div>
+        <button
+            type="button"
+            wire:click="openCreate"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-aksentra-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-aksentra-800 transition cursor-pointer"
+        >
+            <span>+ Tambah Siswa</span>
+        </button>
     </div>
 
     <x-flash-banner />
+
+    {{-- Super Admin Callout for Missing Student Accounts --}}
+    @if ($isSuperAdmin && $missingAccountCount > 0)
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="h-9 w-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
+                    </svg>
+                </span>
+                <div>
+                    <div class="text-xs font-semibold text-amber-900">{{ $missingAccountCount }} siswa belum memiliki akun login</div>
+                    <div class="text-[11px] text-amber-700">Akun akan dibuat otomatis menggunakan NIS sebagai username dan <code class="font-semibold">123456</code> sebagai sandi awal.</div>
+                </div>
+            </div>
+            <button
+                type="button"
+                wire:click="provisionAllMissingAccounts"
+                class="shrink-0 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-700 transition cursor-pointer"
+            >
+                Buatkan Akun Semua ({{ $missingAccountCount }})
+            </button>
+        </div>
+    @endif
 
     {{-- Filters --}}
     <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
@@ -98,31 +111,13 @@
                             </td>
                             <td class="px-5 py-3.5">
                                 @if ($student->user)
-                                    <div class="flex items-center gap-1.5">
-                                        <x-status-badge :type="$student->user->is_active ? 'success' : 'neutral'" :label="$student->user->is_active ? 'Aktif' : 'Nonaktif'" />
-                                        <span class="text-xs font-medium text-slate-700">{{ $student->user->username }}</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="h-2 w-2 rounded-full shrink-0 {{ $student->user->is_active ? 'bg-emerald-500' : 'bg-slate-300' }}" title="{{ $student->user->is_active ? 'Akun Aktif' : 'Akun Nonaktif' }}"></span>
+                                        <code class="rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-800">{{ $student->user->username }}</code>
                                     </div>
-                                    <div class="text-[11px] text-slate-500 truncate max-w-[200px]">{{ $student->user->email }}</div>
-                                    @if ($isSuperAdmin)
-                                        <div class="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
-                                            <button type="button" wire:click="openAccountModal({{ $student->id }})" class="text-aksentra-600 font-medium hover:underline cursor-pointer">Kelola Akun</button>
-                                            <span class="text-slate-300">&middot;</span>
-                                            <button type="button" wire:click="resetToDefaultPassword({{ $student->id }})" class="text-slate-500 hover:text-slate-800 cursor-pointer">Reset 123456</button>
-                                            <span class="text-slate-300">&middot;</span>
-                                            <button type="button" wire:click="toggleStudentAccountActive({{ $student->id }})" class="text-slate-500 hover:text-slate-800 cursor-pointer">
-                                                {{ $student->user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
-                                            </button>
-                                        </div>
-                                    @endif
+                                    <div class="mt-0.5 text-[11px] text-slate-500 truncate max-w-[190px]">{{ $student->user->email }}</div>
                                 @else
                                     <x-status-badge type="warning" label="Belum Ada Akun" />
-                                    @if ($isSuperAdmin)
-                                        <div class="mt-1">
-                                            <button type="button" wire:click="openAccountModal({{ $student->id }})" class="text-xs font-semibold text-aksentra-600 hover:underline cursor-pointer">
-                                                + Buat Akun Siswa
-                                            </button>
-                                        </div>
-                                    @endif
                                 @endif
                             </td>
                             <td class="px-5 py-3.5">
@@ -141,7 +136,23 @@
                                 <x-status-badge :type="$badgeType" :label="ucfirst($student->status)" />
                             </td>
                             <td class="px-5 py-3.5 whitespace-nowrap text-right">
-                                <x-crud-actions :id="$student->id" />
+                                <div class="inline-flex items-center justify-end gap-1.5">
+                                    @if ($isSuperAdmin)
+                                        <button
+                                            type="button"
+                                            wire:click="openAccountModal({{ $student->id }})"
+                                            title="{{ $student->user ? 'Kelola Akun Login Siswa' : 'Buat Akun Login Siswa' }}"
+                                            class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition cursor-pointer {{ $student->user ? 'border border-aksentra-200 bg-aksentra-50/70 text-aksentra-700 hover:bg-aksentra-100/80' : 'bg-amber-500 text-white hover:bg-amber-600' }}"
+                                        >
+                                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" />
+                                            </svg>
+                                            <span>{{ $student->user ? 'Akun' : 'Buat Akun' }}</span>
+                                        </button>
+                                        <span class="h-4 w-px bg-slate-200"></span>
+                                    @endif
+                                    <x-crud-actions :id="$student->id" />
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -361,48 +372,77 @@
     <x-modal
         :show="$showAccountModal && $accountStudent"
         :title="$accountStudent?->user ? 'Kelola Akun Login Siswa' : 'Buat Akun Login Siswa'"
-        subtitle="Hanya Super Admin yang berwenang membuat dan mengelola akun login siswa."
+        subtitle="Pengelolaan kredensial, reset kata sandi, dan status akses login siswa (Khusus Super Admin)."
         max-width="lg"
     >
         @if ($accountStudent)
-            <form wire:submit="provisionAccount" id="student-account-form" class="space-y-4">
-                <div class="rounded-xl bg-slate-50 p-3.5 border border-slate-100 text-xs">
-                    <div class="font-semibold text-slate-900">{{ $accountStudent->full_name }}</div>
-                    <div class="text-slate-500">NIS: {{ $accountStudent->nis }} &middot; NISN: {{ $accountStudent->nisn }}</div>
+            <div class="space-y-5">
+                {{-- Student Header Card --}}
+                <div class="rounded-xl bg-slate-50 p-4 border border-slate-200/70 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-sm font-semibold text-slate-900">{{ $accountStudent->full_name }}</div>
+                        <div class="text-xs text-slate-500 mt-0.5">NIS: <strong>{{ $accountStudent->nis }}</strong> &middot; NISN: {{ $accountStudent->nisn }}</div>
+                    </div>
+                    @if ($accountStudent->user)
+                        <x-status-badge :type="$accountStudent->user->is_active ? 'success' : 'neutral'" :label="$accountStudent->user->is_active ? 'Akun Aktif' : 'Akun Nonaktif'" />
+                    @else
+                        <x-status-badge type="warning" label="Belum Ada Akun" />
+                    @endif
                 </div>
 
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Username / NIS Login *</label>
-                    <input type="text" wire:model="account_username" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
-                    @error('account_username') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Email Akun *</label>
-                    <input type="email" wire:model="account_email" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
-                    @error('account_email') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">
-                        {{ $accountStudent->user ? 'Kata Sandi Baru (Kosongkan jika tidak diubah)' : 'Kata Sandi Awal * (Default: 123456)' }}
-                    </label>
-                    <input type="text" wire:model="account_password" placeholder="{{ $accountStudent->user ? 'Kosongkan jika tetap' : '123456' }}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
-                    @error('account_password') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
-                </div>
-
+                {{-- Quick Actions Bar for Existing Account --}}
                 @if ($accountStudent->user)
-                    <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
-                        <input type="checkbox" wire:model="account_is_active" class="rounded border-slate-300 text-aksentra-600">
-                        <span>Akun Login Aktif</span>
-                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button
+                            type="button"
+                            wire:click="resetToDefaultPassword({{ $accountStudent->id }})"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+                        >
+                            <svg class="h-3.5 w-3.5 text-aksentra-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182" />
+                            </svg>
+                            <span>Reset Sandi ke 123456</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            wire:click="toggleStudentAccountActive({{ $accountStudent->id }})"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer {{ $accountStudent->user->is_active ? 'border-rose-200 bg-rose-50/70 text-rose-700 hover:bg-rose-100/70' : 'border-emerald-200 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100/70' }}"
+                        >
+                            <span>{{ $accountStudent->user->is_active ? 'Nonaktifkan Akun' : 'Aktifkan Kembali Akun' }}</span>
+                        </button>
+                    </div>
                 @endif
-            </form>
+
+                <form wire:submit="provisionAccount" id="student-account-form" class="space-y-4 pt-1 border-t border-slate-100">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Username / NIS Login *</label>
+                            <input type="text" wire:model="account_username" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                            @error('account_username') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Email Akun *</label>
+                            <input type="email" wire:model="account_email" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                            @error('account_email') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">
+                            {{ $accountStudent->user ? 'Ubah Kata Sandi (Opsional)' : 'Kata Sandi Awal * (Default: 123456)' }}
+                        </label>
+                        <input type="text" wire:model="account_password" placeholder="{{ $accountStudent->user ? 'Kosongkan jika tidak ingin mengubah sandi' : '123456' }}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                        @error('account_password') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
+                    </div>
+                </form>
+            </div>
         @endif
         <x-slot:footer>
-            <button type="button" wire:click="closeModals" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 cursor-pointer">Batal</button>
-            <button type="submit" form="student-account-form" class="rounded-xl bg-aksentra-900 px-4 py-2 text-xs font-semibold text-white cursor-pointer">
-                {{ $accountStudent?->user ? 'Simpan Perubahan Akun' : 'Buat Akun Siswa' }}
+            <button type="button" wire:click="closeModals" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 cursor-pointer">Tutup</button>
+            <button type="submit" form="student-account-form" class="rounded-xl bg-aksentra-900 px-4 py-2 text-xs font-semibold text-white hover:bg-aksentra-800 cursor-pointer">
+                {{ $accountStudent?->user ? 'Simpan Perubahan' : 'Buat Akun Siswa' }}
             </button>
         </x-slot:footer>
     </x-modal>

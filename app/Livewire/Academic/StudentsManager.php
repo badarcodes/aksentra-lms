@@ -336,6 +336,7 @@ class StudentsManager extends Component
 
         $student = Student::query()->with('user')->findOrFail($studentId);
         $isActive = $accountService->toggleActive($student, $actor);
+        $this->account_is_active = $isActive;
 
         session()->flash('success', 'Akun login siswa '.$student->full_name.' kini '.($isActive ? 'Aktif' : 'Nonaktif').'.');
     }
