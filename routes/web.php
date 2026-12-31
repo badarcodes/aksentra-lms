@@ -17,6 +17,9 @@ use App\Livewire\Academic\SubjectsManager;
 use App\Livewire\Academic\TeachingAssignmentsManager;
 use App\Livewire\Account\PasswordSettings;
 use App\Livewire\Admin\ActivityLogsManager;
+use App\Livewire\Admin\SchoolSettingsManager;
+use App\Models\SchoolProfile;
+use Illuminate\Support\Facades\Storage;
 use App\Livewire\Attendance\AttendanceManager;
 use App\Livewire\Calendar\AcademicCalendar;
 use App\Livewire\Communication\AnnouncementsManager;
@@ -44,6 +47,13 @@ Route::get('/', function () {
         ? redirect()->route('dashboard')
         : redirect()->route('login');
 })->name('home');
+
+Route::get('/school-logo', function () {
+    $profile = SchoolProfile::current();
+    abort_unless($profile->logo_path && Storage::disk('public')->exists($profile->logo_path), 404);
+
+    return Storage::disk('public')->response($profile->logo_path);
+})->name('school.logo');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
@@ -180,4 +190,8 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/admin/activity-logs', ActivityLogsManager::class)
         ->middleware('permission:reports.view,settings.manage')
         ->name('admin.activity-logs');
+
+    Route::get('/admin/school-settings', SchoolSettingsManager::class)
+        ->middleware('role:super-admin')
+        ->name('admin.school-settings');
 });

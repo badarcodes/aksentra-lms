@@ -16,9 +16,13 @@
         tr:nth-child(even) td { background-color: #f8fafc; }
     </style>
 </head>
+@php($school = \App\Models\SchoolProfile::current())
 <body>
     <div class="header">
-        <div class="brand">AKSENTRA — Academic Management &amp; LMS</div>
+        <div class="brand">{{ $school->school_name }} ({{ $school->short_name ?: 'AKSENTRA' }})</div>
+        <div class="meta">
+            Jenjang {{ $school->level }} @if($school->npsn) &middot; NPSN {{ $school->npsn }} @endif @if($school->fullAddress()) &middot; {{ $school->fullAddress() }} @endif
+        </div>
         <div class="meta">Dicetak pada {{ $generatedAt }} oleh {{ $generatedBy }}</div>
     </div>
 

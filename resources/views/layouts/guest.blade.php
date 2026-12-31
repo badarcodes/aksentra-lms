@@ -1,10 +1,11 @@
+@php($school = \App\Models\SchoolProfile::current())
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Masuk') — {{ config('aksentra.name') }}</title>
+    <title>@yield('title', 'Masuk') — {{ $school->school_name }} ({{ config('aksentra.name') }})</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
@@ -27,30 +28,32 @@
             <div class="relative z-10 max-w-xl space-y-6">
                 <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-sky-300">
                     <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
-                    Academic Management &amp; Learning Management System
+                    Portal Akademik &amp; LMS Sekolah &middot; Jenjang {{ $school->level }}
                 </div>
 
                 <h1 class="text-4xl font-semibold tracking-tight leading-tight text-white">
-                    Ekosistem akademik dan pembelajaran digital yang terstruktur dalam satu platform.
+                    {{ $school->school_name }}
                 </h1>
 
                 <p class="text-sm leading-relaxed text-slate-300">
-                    AKSENTRA dirancang sebagai fondasi terpadu untuk pengelolaan administrasi akademik,
-                    proses pembelajaran modern, dan tata kelola hak akses berbasis peran yang aman.
+                    {{ $school->tagline ?: 'Ekosistem manajemen akademik dan pembelajaran sekolah (SD, SMP, SMA/SMK) terpadu dalam satu platform AKSENTRA.' }}
+                    @if ($school->fullAddress())
+                        <span class="block mt-2 text-xs text-slate-400">{{ $school->fullAddress() }}</span>
+                    @endif
                 </p>
 
                 <div class="grid grid-cols-3 gap-4 pt-4">
                     <div class="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-                        <div class="text-xs font-medium text-slate-400">Arsitektur</div>
-                        <div class="mt-1 text-sm font-semibold text-white">Modular RBAC</div>
+                        <div class="text-xs font-medium text-slate-400">Jenjang / NPSN</div>
+                        <div class="mt-1 text-sm font-semibold text-white">{{ $school->level }} {{ $school->npsn ? '· '.$school->npsn : '' }}</div>
                     </div>
                     <div class="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-                        <div class="text-xs font-medium text-slate-400">Tahun Akademik</div>
+                        <div class="text-xs font-medium text-slate-400">Tahun Ajaran</div>
                         <div class="mt-1 text-sm font-semibold text-white">{{ config('aksentra.academic_year') }}</div>
                     </div>
                     <div class="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-                        <div class="text-xs font-medium text-slate-400">Status Sistem</div>
-                        <div class="mt-1 text-sm font-semibold text-emerald-400">Siap Operasional</div>
+                        <div class="text-xs font-medium text-slate-400">Akreditasi</div>
+                        <div class="mt-1 text-sm font-semibold text-emerald-400">{{ $school->accreditation ?: 'Terakreditasi' }}</div>
                     </div>
                 </div>
             </div>

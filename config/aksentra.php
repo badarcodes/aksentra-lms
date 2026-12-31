@@ -187,7 +187,7 @@ return [
             ],
         ],
         [
-            'group' => 'Laporan & Audit',
+            'group' => 'Laporan & Pengaturan',
             'items' => [
                 [
                     'label' => 'Pusat Laporan (PDF/Excel)',
@@ -201,6 +201,13 @@ return [
                     'route' => 'admin.activity-logs',
                     'icon' => 'history',
                     'permission' => 'reports.view',
+                    'planned' => false,
+                ],
+                [
+                    'label' => 'Identitas Sekolah',
+                    'route' => 'admin.school-settings',
+                    'icon' => 'settings',
+                    'permission' => 'settings.manage',
                     'planned' => false,
                 ],
             ],

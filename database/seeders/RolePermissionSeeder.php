@@ -23,12 +23,12 @@ class RolePermissionSeeder extends Seeder
             ['slug' => 'roles.manage', 'name' => 'Kelola Role & Permission', 'module' => 'users', 'description' => 'Mengatur hak akses peran dan izin sistem'],
 
             // Academic Management
-            ['slug' => 'academic.view', 'name' => 'Lihat Data Akademik', 'module' => 'academic', 'description' => 'Melihat tahun akademik, jadwal, dan kelas'],
-            ['slug' => 'academic.manage', 'name' => 'Kelola Data Akademik', 'module' => 'academic', 'description' => 'Mengelola kurikulum, program studi, kelas, dan jadwal'],
+            ['slug' => 'academic.view', 'name' => 'Lihat Data Akademik', 'module' => 'academic', 'description' => 'Melihat tahun ajaran, jadwal, dan kelas'],
+            ['slug' => 'academic.manage', 'name' => 'Kelola Data Akademik', 'module' => 'academic', 'description' => 'Mengelola kurikulum, tingkat kelas, rombel, dan jadwal sekolah'],
 
             // LMS & Assessment
-            ['slug' => 'courses.view', 'name' => 'Lihat Mata Kuliah / Kursus', 'module' => 'lms', 'description' => 'Mengakses daftar dan materi pembelajaran'],
-            ['slug' => 'courses.manage', 'name' => 'Kelola Mata Kuliah / Kursus', 'module' => 'lms', 'description' => 'Membuat dan memperbarui materi pembelajaran'],
+            ['slug' => 'courses.view', 'name' => 'Lihat Kelas & Mata Pelajaran', 'module' => 'lms', 'description' => 'Mengakses kelas online dan materi pembelajaran'],
+            ['slug' => 'courses.manage', 'name' => 'Kelola Kelas & Mata Pelajaran', 'module' => 'lms', 'description' => 'Membuat dan memperbarui materi pembelajaran'],
             ['slug' => 'assignments.view', 'name' => 'Lihat Tugas & Penilaian', 'module' => 'lms', 'description' => 'Melihat daftar tugas dan nilai'],
             ['slug' => 'assignments.grade', 'name' => 'Menilai Tugas & Ujian', 'module' => 'lms', 'description' => 'Memberikan nilai dan umpan balik pada tugas & ujian peserta'],
             ['slug' => 'assignments.submit', 'name' => 'Mengumpulkan Tugas & Ujian', 'module' => 'lms', 'description' => 'Mengunggah jawaban tugas dan mengikuti ujian'],
@@ -85,7 +85,7 @@ class RolePermissionSeeder extends Seeder
             ],
             [
                 'slug' => Role::INSTRUCTOR,
-                'name' => 'Dosen / Pengajar',
+                'name' => 'Guru',
                 'description' => 'Mengelola materi LMS, tugas, ujian, penilaian, absensi pertemuan, dan komunikasi kelas.',
                 'is_system' => true,
                 'permissions' => [
@@ -96,7 +96,7 @@ class RolePermissionSeeder extends Seeder
             ],
             [
                 'slug' => Role::STUDENT,
-                'name' => 'Mahasiswa / Peserta',
+                'name' => 'Siswa',
                 'description' => 'Mengakses materi pembelajaran, mengerjakan tugas & ujian, melihat jadwal, pengumuman, dan rapor.',
                 'is_system' => true,
                 'permissions' => [

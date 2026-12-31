@@ -7,14 +7,35 @@
 
 <header class="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
     <div class="flex items-center gap-3 min-w-0">
+        {{-- Mobile Sidebar Open Button --}}
         <button
             type="button"
             @click="sidebarOpen = true"
-            class="lg:hidden inline-flex items-center justify-center rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition"
+            class="lg:hidden inline-flex items-center justify-center rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
             aria-label="Buka menu navigasi"
         >
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+        </button>
+
+        {{-- Desktop 1-Click Sidebar Collapse / Expand Button --}}
+        <button
+            type="button"
+            @click="toggleSidebar()"
+            class="hidden lg:inline-flex items-center justify-center rounded-xl border border-slate-200/90 bg-white p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer"
+            :title="sidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'"
+            aria-label="Ciutkan atau perluas sidebar"
+        >
+            <svg
+                class="h-4 w-4 transition-transform duration-200"
+                :class="sidebarCollapsed ? 'rotate-180' : ''"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.75"
+                stroke="currentColor"
+            >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.25h16.5a1.5 1.5 0 0 1 1.5 1.5v10.5a1.5 1.5 0 0 1-1.5 1.5H3.75a1.5 1.5 0 0 1-1.5-1.5V6.75a1.5 1.5 0 0 1 1.5-1.5ZM9 5.25v13.5m6-9.75-3 3 3 3" />
             </svg>
         </button>
 

@@ -22,10 +22,20 @@
         .sign-space { height: 55px; }
     </style>
 </head>
+@php($school = \App\Models\SchoolProfile::current())
 <body>
     <div class="header">
-        <div class="brand">AKSENTRA</div>
-        <div class="subtitle">Academic Management &amp; Learning Management System &middot; Laporan Hasil Belajar Siswa</div>
+        <div class="brand">{{ $school->school_name }}</div>
+        <div class="subtitle">
+            Jenjang {{ $school->level }} @if($school->npsn) &middot; NPSN: {{ $school->npsn }} @endif @if($school->accreditation) &middot; Akreditasi {{ $school->accreditation }} @endif
+        </div>
+        @if ($school->fullAddress() || $school->phone || $school->email)
+            <div class="subtitle">
+                {{ $school->fullAddress() }}
+                @if ($school->phone) &middot; Telp: {{ $school->phone }} @endif
+                @if ($school->email) &middot; Email: {{ $school->email }} @endif
+            </div>
+        @endif
     </div>
 
     <div class="title">Rapor Hasil Belajar Peserta Didik</div>
@@ -114,6 +124,12 @@
                 Mengetahui,<br>Orang Tua / Wali
                 <div class="sign-space"></div>
                 ( _________________________ )
+            </td>
+            <td>
+                Mengetahui,<br>Kepala Sekolah
+                <div class="sign-space"></div>
+                <strong>{{ $school->principal_name ?: 'Kepala Sekolah' }}</strong>
+                @if ($school->principal_nip) <br><span style="font-size: 9px;">NIP. {{ $school->principal_nip }}</span> @endif
             </td>
             <td>
                 Diterbitkan pada {{ $reportCard->issued_at?->format('d M Y') ?? date('d M Y') }}<br>Wali Kelas

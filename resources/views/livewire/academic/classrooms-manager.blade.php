@@ -25,8 +25,8 @@
             <div class="flex gap-2">
                 <select wire:model.live="gradeFilter" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-700">
                     <option value="">Semua Tingkat</option>
-                    @foreach (['VII', 'VIII', 'IX', 'X', 'XI', 'XII'] as $grade)
-                        <option value="{{ $grade }}">Tingkat {{ $grade }}</option>
+                    @foreach (['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'] as $grade)
+                        <option value="{{ $grade }}">Kelas {{ $grade }}</option>
                     @endforeach
                 </select>
                 @if ($search || $academicYearFilter || $gradeFilter)
