@@ -103,7 +103,7 @@
                             @if ($canManage && ! $item->is_exam && $item->id)
                                 <div class="flex gap-2 text-[11px]">
                                     <button type="button" wire:click="openEdit({{ $item->id }})" class="text-aksentra-600 hover:underline cursor-pointer">Edit</button>
-                                    <button type="button" wire:click="confirmDelete({{ $item->id }})" class="text-rose-600 hover:underline cursor-pointer">Hapus</button>
+                                    <button type="button" x-on:click="window.aksentraConfirmDelete(async () => { await $wire.confirmDelete({{ $item->id }}); await $wire.delete(); }, 'Hapus Agenda Kalender?')" class="text-rose-600 hover:underline cursor-pointer">Hapus</button>
                                 </div>
                             @endif
                         </div>

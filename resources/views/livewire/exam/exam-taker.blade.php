@@ -41,7 +41,11 @@
                 <div class="text-[10px] uppercase tracking-wider text-slate-300">Sisa Waktu</div>
                 <div class="text-xl font-bold tabular-nums" :class="seconds < 300 ? 'text-rose-300' : 'text-white'" x-text="formatted()"></div>
             </div>
-            <button type="button" wire:click="$set('showSubmitConfirm', true)" class="rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-600 cursor-pointer">
+            <button
+                type="button"
+                @click="window.aksentraConfirmAction(() => $wire.submitExam(), { icon: 'question', title: 'Kumpulkan Jawaban Ujian?', text: 'Setelah dikumpulkan, jawaban tidak dapat diubah lagi. Pilihan ganda akan langsung dinilai otomatis.', confirmButtonText: 'Ya, Kumpulkan', confirmButtonColor: '#059669' })"
+                class="rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-600 cursor-pointer"
+            >
                 Kumpulkan Ujian
             </button>
         </div>
@@ -115,7 +119,7 @@
                     @else
                         <button
                             type="button"
-                            wire:click="$set('showSubmitConfirm', true)"
+                            @click="window.aksentraConfirmAction(() => $wire.submitExam(), { icon: 'question', title: 'Kumpulkan Jawaban Ujian?', text: 'Setelah dikumpulkan, jawaban tidak dapat diubah lagi. Pilihan ganda akan langsung dinilai otomatis.', confirmButtonText: 'Ya, Kumpulkan', confirmButtonColor: '#059669' })"
                             class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 cursor-pointer"
                         >
                             Selesai &amp; Kumpulkan

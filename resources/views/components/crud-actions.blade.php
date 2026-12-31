@@ -26,7 +26,7 @@
 
     <button
         type="button"
-        wire:click="{{ $deleteMethod }}({{ $id }})"
+        x-on:click="window.aksentraConfirmDelete(async () => { await $wire.call('{{ $deleteMethod }}', {{ $id }}); await $wire.call('delete'); })"
         title="Hapus"
         class="rounded-lg p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition cursor-pointer"
     >

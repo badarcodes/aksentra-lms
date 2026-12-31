@@ -61,7 +61,7 @@
                                     Kelola Soal
                                 </button>
                                 <button type="button" wire:click="openEditBank({{ $bank->id }})" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer">Edit</button>
-                                <button type="button" wire:click="confirmDeleteBank({{ $bank->id }})" class="rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 cursor-pointer">Hapus</button>
+                                <button type="button" x-on:click="window.aksentraConfirmDelete(async () => { await $wire.confirmDeleteBank({{ $bank->id }}); await $wire.deleteBank(); }, 'Hapus Bank Soal?', 'Seluruh butir soal dalam bank ini akan terhapus.')" class="rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs text-rose-600 hover:bg-rose-50 cursor-pointer">Hapus</button>
                             </td>
                         </tr>
                     @empty
@@ -193,7 +193,7 @@
                                 </div>
                                 <div class="flex gap-1.5">
                                     <button type="button" wire:click="editQuestion({{ $q->id }})" class="text-aksentra-600 hover:underline cursor-pointer">Edit</button>
-                                    <button type="button" wire:click="deleteQuestion({{ $q->id }})" class="text-rose-600 hover:underline cursor-pointer">Hapus</button>
+                                    <button type="button" x-on:click="window.aksentraConfirmDelete(() => $wire.deleteQuestion({{ $q->id }}), 'Hapus Butir Soal?')" class="text-rose-600 hover:underline cursor-pointer">Hapus</button>
                                 </div>
                             </div>
                             <p class="text-sm text-slate-900">{{ $q->question_text }}</p>

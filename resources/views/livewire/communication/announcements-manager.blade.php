@@ -53,7 +53,7 @@
                     @if ($canManage)
                         <div class="flex gap-2 text-xs shrink-0">
                             <button type="button" wire:click="openEdit({{ $ann->id }})" class="text-aksentra-600 hover:underline cursor-pointer">Edit</button>
-                            <button type="button" wire:click="confirmDelete({{ $ann->id }})" class="text-rose-600 hover:underline cursor-pointer">Hapus</button>
+                            <button type="button" x-on:click="window.aksentraConfirmDelete(async () => { await $wire.confirmDelete({{ $ann->id }}); await $wire.delete(); }, 'Hapus Pengumuman?')" class="text-rose-600 hover:underline cursor-pointer">Hapus</button>
                         </div>
                     @endif
                 </div>

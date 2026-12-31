@@ -103,7 +103,7 @@
                                 <button type="button" wire:click="openEdit({{ $course->id }})" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-aksentra-600 cursor-pointer" title="Edit">
                                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" /></svg>
                                 </button>
-                                <button type="button" wire:click="confirmDelete({{ $course->id }})" class="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer" title="Hapus">
+                                <button type="button" x-on:click="window.aksentraConfirmDelete(async () => { await $wire.confirmDelete({{ $course->id }}); await $wire.delete(); }, 'Hapus Kelas Online?', 'Seluruh materi, tugas, dan diskusi di kelas ini akan ikut terhapus.')" class="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 cursor-pointer" title="Hapus">
                                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79" /></svg>
                                 </button>
                             </div>

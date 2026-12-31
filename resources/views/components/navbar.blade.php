@@ -113,10 +113,11 @@
                         </svg>
                         <span>Ganti Kata Sandi</span>
                     </a>
-                    <form method="POST" action="{{ route('logout') }}">
+                    <form method="POST" action="{{ route('logout') }}" x-ref="logoutForm">
                         @csrf
                         <button
-                            type="submit"
+                            type="button"
+                            @click="open = false; window.aksentraConfirmAction(() => $refs.logoutForm.submit(), { icon: 'question', title: 'Keluar dari Sistem?', text: 'Sesi Anda saat ini akan diakhiri.', confirmButtonText: 'Ya, Keluar', confirmButtonColor: '#e11d48' })"
                             class="w-full flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                         >
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">

@@ -111,7 +111,7 @@
                                         Koreksi ({{ $exam->attempts_count }})
                                     </button>
                                     <button type="button" wire:click="openEdit({{ $exam->id }})" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600 cursor-pointer">Edit</button>
-                                    <button type="button" wire:click="confirmDelete({{ $exam->id }})" class="rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs text-rose-600 cursor-pointer">Hapus</button>
+                                    <button type="button" x-on:click="window.aksentraConfirmDelete(async () => { await $wire.confirmDelete({{ $exam->id }}); await $wire.delete(); }, 'Hapus Jadwal Ujian?', 'Data ujian beserta hasil pengerjaan akan dihapus.')" class="rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs text-rose-600 cursor-pointer">Hapus</button>
                                 @elseif ($studentProfile)
                                     @if ($myAttempt && in_array($myAttempt->status, ['submitted', 'graded'], true))
                                         <a href="{{ route('exams.results') }}" class="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Lihat Hasil</a>

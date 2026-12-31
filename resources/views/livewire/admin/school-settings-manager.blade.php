@@ -150,8 +150,9 @@
                 </div>
 
                 <div class="pt-4 border-t border-slate-100 flex justify-end">
-                    <button type="submit" class="rounded-xl bg-aksentra-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-aksentra-800 transition cursor-pointer">
-                        Simpan Identitas Sekolah
+                    <button type="submit" wire:loading.attr="disabled" class="rounded-xl bg-aksentra-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-aksentra-800 disabled:opacity-60 transition cursor-pointer">
+                        <span wire:loading.remove wire:target="save">Simpan Identitas Sekolah</span>
+                        <span wire:loading wire:target="save">Menyimpan...</span>
                     </button>
                 </div>
             </div>

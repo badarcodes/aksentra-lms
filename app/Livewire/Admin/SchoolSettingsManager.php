@@ -113,7 +113,12 @@ class SchoolSettingsManager extends Component
 
         $profile->fill($payload)->save();
 
-        session()->flash('success', 'Identitas sekolah berhasil diperbarui dan diterapkan di seluruh sistem.');
+        $this->dispatch('swal:popup',
+            icon: 'success',
+            title: 'Identitas Sekolah Diperbarui!',
+            text: 'Logo dan identitas sekolah berhasil disimpan. Halaman akan dimuat ulang otomatis.',
+            reload: true,
+        );
     }
 
     public function removeLogo(): void
@@ -127,7 +132,12 @@ class SchoolSettingsManager extends Component
         }
 
         $this->logo = null;
-        session()->flash('success', 'Logo sekolah dikembalikan ke logo bawaan AKSENTRA.');
+        $this->dispatch('swal:popup',
+            icon: 'success',
+            title: 'Logo Direset!',
+            text: 'Logo sekolah dikembalikan ke logo bawaan AKSENTRA. Halaman akan dimuat ulang.',
+            reload: true,
+        );
     }
 
     public function render(): View

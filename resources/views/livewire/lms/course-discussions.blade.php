@@ -45,7 +45,7 @@
                                     {{ $discussion->is_pinned ? 'Lepas Sematan' : 'Sematkan' }}
                                 </button>
                             @endif
-                            <button type="button" wire:click="deleteDiscussion({{ $discussion->id }})" class="rounded-lg border border-rose-200 px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50 cursor-pointer">
+                            <button type="button" x-on:click="window.aksentraConfirmDelete(() => $wire.deleteDiscussion({{ $discussion->id }}), 'Hapus Topik Diskusi?', 'Seluruh balasan dalam topik ini akan ikut terhapus.')" class="rounded-lg border border-rose-200 px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50 cursor-pointer">
                                 Hapus
                             </button>
                         </div>

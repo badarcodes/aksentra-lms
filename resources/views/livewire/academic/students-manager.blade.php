@@ -395,7 +395,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <button
                             type="button"
-                            wire:click="resetToDefaultPassword({{ $accountStudent->id }})"
+                            x-on:click="window.aksentraConfirmAction(() => $wire.resetToDefaultPassword({{ $accountStudent->id }}), { icon: 'warning', title: 'Reset Kata Sandi?', text: 'Kata sandi siswa akan dikembalikan ke default 123456.', confirmButtonText: 'Ya, Reset 123456' })"
                             class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
                         >
                             <svg class="h-3.5 w-3.5 text-aksentra-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">

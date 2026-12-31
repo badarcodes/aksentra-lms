@@ -100,7 +100,7 @@
 
                                 @if ($canManage)
                                     <button type="button" wire:click="openEdit({{ $material->id }})" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer">Edit</button>
-                                    <button type="button" wire:click="confirmDelete({{ $material->id }})" class="rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 cursor-pointer">Hapus</button>
+                                    <button type="button" x-on:click="window.aksentraConfirmDelete(async () => { await $wire.confirmDelete({{ $material->id }}); await $wire.delete(); }, 'Hapus Materi?', 'Materi beserta berkas lampirannya akan dihapus permanen.')" class="rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 cursor-pointer">Hapus</button>
                                 @endif
                             </div>
                         </div>

@@ -75,7 +75,7 @@
                             Periksa Pengumpulan ({{ $assignment->submissions_count }}/{{ $enrolledCount }})
                         </button>
                         <button type="button" wire:click="openEdit({{ $assignment->id }})" class="rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer">Edit</button>
-                        <button type="button" wire:click="confirmDelete({{ $assignment->id }})" class="rounded-lg border border-rose-200 px-2.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 cursor-pointer">Hapus</button>
+                        <button type="button" x-on:click="window.aksentraConfirmDelete(async () => { await $wire.confirmDelete({{ $assignment->id }}); await $wire.deleteAssignment(); }, 'Hapus Tugas?', 'Tugas beserta seluruh pengumpulan siswa akan dihapus.')" class="rounded-lg border border-rose-200 px-2.5 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 cursor-pointer">Hapus</button>
                     @elseif ($studentProfile)
                         <button type="button" wire:click="openSubmitModal({{ $assignment->id }})" class="rounded-xl bg-aksentra-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-aksentra-800 cursor-pointer">
                             {{ $mySubmission ? 'Perbarui Pengumpulan' : 'Kumpulkan Tugas' }}
