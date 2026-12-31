@@ -83,7 +83,7 @@ class StudentAccountProvisioningTest extends TestCase
 
     public function test_super_admin_creates_student_with_dedicated_account_automatically(): void
     {
-        $superAdmin = User::query()->where('email', 'admin@aksentra.ac.id')->firstOrFail();
+        $superAdmin = User::query()->where('email', 'admin@aksentra.sch.id')->firstOrFail();
 
         Livewire::actingAs($superAdmin)
             ->test(StudentsManager::class)
@@ -92,7 +92,7 @@ class StudentAccountProvisioningTest extends TestCase
             ->set('nisn', '0088776655')
             ->set('full_name', 'Raka Wijaya')
             ->set('gender', 'L')
-            ->set('email', 'raka.wijaya@student.aksentra.ac.id')
+            ->set('email', 'raka.wijaya@siswa.aksentra.sch.id')
             ->set('create_account_on_store', true)
             ->set('account_username', 'raka2026')
             ->set('account_password', 'rahasia123')
@@ -102,14 +102,14 @@ class StudentAccountProvisioningTest extends TestCase
         $student = Student::query()->where('nis', '20268888')->with('user')->firstOrFail();
         $this->assertNotNull($student->user);
         $this->assertSame('raka2026', $student->user->username);
-        $this->assertSame('raka.wijaya@student.aksentra.ac.id', $student->user->email);
+        $this->assertSame('raka.wijaya@siswa.aksentra.sch.id', $student->user->email);
         $this->assertTrue($student->user->hasRole(Role::STUDENT));
         $this->assertTrue(Hash::check('rahasia123', $student->user->password));
     }
 
     public function test_super_admin_can_reset_password_and_toggle_student_account(): void
     {
-        $superAdmin = User::query()->where('email', 'admin@aksentra.ac.id')->firstOrFail();
+        $superAdmin = User::query()->where('email', 'admin@aksentra.sch.id')->firstOrFail();
         $student = Student::query()->where('nis', '20260002')->with('user')->firstOrFail();
 
         Livewire::actingAs($superAdmin)
@@ -137,7 +137,7 @@ class StudentAccountProvisioningTest extends TestCase
 
     public function test_non_super_admin_cannot_create_or_manage_student_accounts(): void
     {
-        $academicAdmin = User::query()->where('email', 'akademik@aksentra.ac.id')->firstOrFail();
+        $academicAdmin = User::query()->where('email', 'akademik@aksentra.sch.id')->firstOrFail();
         $student = Student::query()->create([
             'nis' => '20267777',
             'nisn' => '0077665544',

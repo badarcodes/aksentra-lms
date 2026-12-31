@@ -59,13 +59,13 @@ php artisan serve
 
 | Peran | Login (Email / NIS) | Password Awal |
 | :--- | :--- | :--- |
-| Administrator (Super Admin) | `admin@aksentra.ac.id` | `password` |
-| Kepala Sekolah | `kepsek@aksentra.ac.id` | `password` |
-| Admin Akademik | `akademik@aksentra.ac.id` | `password` |
-| Guru / Pengajar | `dosen@aksentra.ac.id` | `password` |
+| Administrator (Super Admin) | `admin@aksentra.sch.id` | `password` |
+| Kepala Sekolah | `kepsek@aksentra.sch.id` | `password` |
+| Admin Akademik | `akademik@aksentra.sch.id` | `password` |
+| Guru | `guru@aksentra.sch.id` | `password` |
 | Siswa (Nadia Pratama Putri) | `20260001` (NIS) | `123456` |
 | Siswa Lainnya | `20260002`, `20260003`, `20250011`, `20250012` | `123456` |
-| Orang Tua / Wali | `orangtua@aksentra.ac.id` | `password` |
+| Orang Tua / Wali | `orangtua@aksentra.sch.id` | `password` |
 
 ---
 

@@ -44,7 +44,7 @@ class ReportsAuditAndHardeningTest extends TestCase
 
     public function test_principal_dashboard_displays_academic_analytics_and_report_exports(): void
     {
-        $principal = User::query()->where('email', 'kepsek@aksentra.ac.id')->firstOrFail();
+        $principal = User::query()->where('email', 'kepsek@aksentra.sch.id')->firstOrFail();
 
         $this->actingAs($principal)
             ->get(route('dashboard'))
@@ -92,7 +92,7 @@ class ReportsAuditAndHardeningTest extends TestCase
 
     public function test_activity_logs_record_model_changes_with_diff(): void
     {
-        $admin = User::query()->where('email', 'admin@aksentra.ac.id')->firstOrFail();
+        $admin = User::query()->where('email', 'admin@aksentra.sch.id')->firstOrFail();
         $this->actingAs($admin);
 
         $student = Student::query()->where('nis', '20260001')->firstOrFail();

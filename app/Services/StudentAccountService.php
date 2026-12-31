@@ -30,7 +30,7 @@ class StudentAccountService
 
         return DB::transaction(function () use ($student, $password, $username, $email): User {
             $resolvedUsername = $this->resolveUniqueUsername($username ?: $student->nis);
-            $resolvedEmail = $this->resolveUniqueEmail($email ?: ($student->email ?: strtolower($student->nis).'@student.aksentra.ac.id'));
+            $resolvedEmail = $this->resolveUniqueEmail($email ?: ($student->email ?: strtolower($student->nis).'@siswa.aksentra.sch.id'));
             $resolvedPassword = $password ?: self::DEFAULT_PASSWORD;
 
             $user = User::query()->create([
@@ -171,7 +171,7 @@ class StudentAccountService
             return $candidate;
         }
 
-        [$local, $domain] = explode('@', $candidate) + ['siswa', 'student.aksentra.ac.id'];
+        [$local, $domain] = explode('@', $candidate) + ['siswa', 'siswa.aksentra.sch.id'];
         $counter = 1;
         do {
             $unique = "{$local}{$counter}@{$domain}";

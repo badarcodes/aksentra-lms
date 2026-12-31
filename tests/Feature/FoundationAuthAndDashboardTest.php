@@ -45,10 +45,10 @@ class FoundationAuthAndDashboardTest extends TestCase
 
     public function test_user_can_login_with_email_and_see_dashboard(): void
     {
-        $admin = User::query()->where('email', 'admin@aksentra.ac.id')->firstOrFail();
+        $admin = User::query()->where('email', 'admin@aksentra.sch.id')->firstOrFail();
 
         Livewire::test(LoginForm::class)
-            ->set('login', 'admin@aksentra.ac.id')
+            ->set('login', 'admin@aksentra.sch.id')
             ->set('password', 'password')
             ->call('authenticate')
             ->assertRedirect(route('dashboard'));
@@ -78,11 +78,11 @@ class FoundationAuthAndDashboardTest extends TestCase
 
     public function test_inactive_user_cannot_login(): void
     {
-        $student = User::query()->where('email', 'mahasiswa@aksentra.ac.id')->firstOrFail();
+        $student = User::query()->where('email', 'siswa@aksentra.sch.id')->firstOrFail();
         $student->update(['is_active' => false]);
 
         Livewire::test(LoginForm::class)
-            ->set('login', 'mahasiswa@aksentra.ac.id')
+            ->set('login', 'siswa@aksentra.sch.id')
             ->set('password', 'password')
             ->call('authenticate')
             ->assertHasErrors(['login']);
@@ -92,8 +92,8 @@ class FoundationAuthAndDashboardTest extends TestCase
 
     public function test_rbac_roles_and_permissions_work_with_gate(): void
     {
-        $superAdmin = User::query()->where('email', 'admin@aksentra.ac.id')->firstOrFail();
-        $student = User::query()->where('email', 'mahasiswa@aksentra.ac.id')->firstOrFail();
+        $superAdmin = User::query()->where('email', 'admin@aksentra.sch.id')->firstOrFail();
+        $student = User::query()->where('email', 'siswa@aksentra.sch.id')->firstOrFail();
 
         $this->assertTrue($superAdmin->hasRole(Role::SUPER_ADMIN));
         $this->assertTrue($superAdmin->hasPermission('settings.manage'));
@@ -108,7 +108,7 @@ class FoundationAuthAndDashboardTest extends TestCase
 
     public function test_authenticated_user_can_logout(): void
     {
-        $admin = User::query()->where('email', 'admin@aksentra.ac.id')->firstOrFail();
+        $admin = User::query()->where('email', 'admin@aksentra.sch.id')->firstOrFail();
 
         $response = $this->actingAs($admin)->post(route('logout'));
 

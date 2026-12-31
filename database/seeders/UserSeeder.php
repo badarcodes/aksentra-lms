@@ -17,7 +17,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Administrator AKSENTRA',
                 'username' => 'superadmin',
-                'email' => 'admin@aksentra.ac.id',
+                'email' => 'admin@aksentra.sch.id',
                 'identity_number' => 'ADM-0001',
                 'phone' => '081100000001',
                 'password' => 'password',
@@ -26,7 +26,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Drs. Ahmad Fauzi, M.M',
                 'username' => 'kepsek',
-                'email' => 'kepsek@aksentra.ac.id',
+                'email' => 'kepsek@aksentra.sch.id',
                 'identity_number' => 'KSK-0001',
                 'phone' => '081100000005',
                 'password' => 'password',
@@ -35,7 +35,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Rina Kusuma, M.Kom',
                 'username' => 'akademik',
-                'email' => 'akademik@aksentra.ac.id',
+                'email' => 'akademik@aksentra.sch.id',
                 'identity_number' => 'AKD-1001',
                 'phone' => '081100000002',
                 'password' => 'password',
@@ -43,9 +43,9 @@ class UserSeeder extends Seeder
             ],
             [
                 'name' => 'Dr. Hendra Wijaya',
-                'username' => 'dosen',
-                'email' => 'dosen@aksentra.ac.id',
-                'identity_number' => 'DSN-2001',
+                'username' => 'guru',
+                'email' => 'guru@aksentra.sch.id',
+                'identity_number' => 'GRU-2001',
                 'phone' => '081100000003',
                 'password' => 'password',
                 'role' => Role::INSTRUCTOR,
@@ -53,7 +53,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Nadia Pratama Putri',
                 'username' => '20260001',
-                'email' => 'mahasiswa@aksentra.ac.id',
+                'email' => 'siswa@aksentra.sch.id',
                 'identity_number' => '20260001',
                 'phone' => '081100000004',
                 'password' => '123456',
@@ -62,7 +62,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Agus Pratama (Orang Tua)',
                 'username' => 'orangtua',
-                'email' => 'orangtua@aksentra.ac.id',
+                'email' => 'orangtua@aksentra.sch.id',
                 'identity_number' => 'ORT-2026001',
                 'phone' => '081300010001',
                 'password' => 'password',

@@ -42,7 +42,7 @@ class AcademicModulesTest extends TestCase
             AcademicMasterSeeder::class,
         ]);
 
-        $this->admin = User::query()->where('email', 'admin@aksentra.ac.id')->firstOrFail();
+        $this->admin = User::query()->where('email', 'admin@aksentra.sch.id')->firstOrFail();
     }
 
     public function test_all_ten_academic_module_routes_are_accessible(): void

@@ -43,8 +43,8 @@ class LmsModuleTest extends TestCase
             LmsSeeder::class,
         ]);
 
-        $this->teacher = User::query()->where('email', 'dosen@aksentra.ac.id')->firstOrFail();
-        $this->student = User::query()->where('email', 'mahasiswa@aksentra.ac.id')->firstOrFail();
+        $this->teacher = User::query()->where('email', 'guru@aksentra.sch.id')->firstOrFail();
+        $this->student = User::query()->where('email', 'siswa@aksentra.sch.id')->firstOrFail();
         $this->course = LmsCourse::query()->firstOrFail();
     }
 

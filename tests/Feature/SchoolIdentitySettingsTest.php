@@ -30,7 +30,7 @@ class SchoolIdentitySettingsTest extends TestCase
     public function test_super_admin_can_update_school_identity_and_logo(): void
     {
         Storage::fake('public');
-        $superAdmin = User::query()->where('email', 'admin@aksentra.ac.id')->firstOrFail();
+        $superAdmin = User::query()->where('email', 'admin@aksentra.sch.id')->firstOrFail();
 
         $this->actingAs($superAdmin)
             ->get(route('admin.school-settings'))
@@ -74,7 +74,7 @@ class SchoolIdentitySettingsTest extends TestCase
 
     public function test_non_super_admin_cannot_access_school_identity_settings(): void
     {
-        foreach (['kepsek@aksentra.ac.id', 'dosen@aksentra.ac.id', 'mahasiswa@aksentra.ac.id'] as $email) {
+        foreach (['kepsek@aksentra.sch.id', 'guru@aksentra.sch.id', 'siswa@aksentra.sch.id'] as $email) {
             $user = User::query()->where('email', $email)->firstOrFail();
 
             $this->actingAs($user)

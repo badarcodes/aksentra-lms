@@ -260,7 +260,7 @@ class StudentsManager extends Component
         $student = Student::query()->with('user')->findOrFail($studentId);
         $this->accountStudentId = $student->id;
         $this->account_username = $student->user?->username ?? $student->nis;
-        $this->account_email = $student->user?->email ?? ($student->email ?: strtolower($student->nis).'@student.aksentra.ac.id');
+        $this->account_email = $student->user?->email ?? ($student->email ?: strtolower($student->nis).'@siswa.aksentra.sch.id');
         $this->account_password = $student->user ? '' : StudentAccountService::DEFAULT_PASSWORD;
         $this->account_is_active = $student->user?->is_active ?? true;
         $this->resetValidation();

@@ -20,9 +20,9 @@ class AttendanceAndCommunicationSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::query()->where('email', 'admin@aksentra.ac.id')->first();
-        $parentUser = User::query()->where('email', 'orangtua@aksentra.ac.id')->first();
-        $studentUser = User::query()->where('email', 'mahasiswa@aksentra.ac.id')->first();
+        $admin = User::query()->where('email', 'admin@aksentra.sch.id')->first();
+        $parentUser = User::query()->where('email', 'orangtua@aksentra.sch.id')->first();
+        $studentUser = User::query()->where('email', 'siswa@aksentra.sch.id')->first();
         $activeYear = AcademicYear::query()->where('is_active', true)->first();
         $activeSemester = Semester::query()->where('is_active', true)->first();
         $classX1 = Classroom::query()->where('code', 'X-A-26')->first();

@@ -17,7 +17,7 @@
                     wire:model.blur="login"
                     autocomplete="username"
                     autofocus
-                    placeholder="nama@aksentra.ac.id, username, atau NIS siswa"
+                    placeholder="nama@aksentra.sch.id, username, atau NIS siswa"
                     class="block w-full rounded-xl border bg-white py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs transition focus:outline-none focus:ring-2 {{ $errors->has('login') ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-200 focus:border-aksentra-500 focus:ring-aksentra-500/20' }}"
                 >
             </div>
@@ -107,12 +107,12 @@
             </p>
             <div class="grid grid-cols-2 gap-2">
                 @foreach ([
-                    ['label' => 'Administrator', 'login' => 'admin@aksentra.ac.id', 'pass' => 'password'],
-                    ['label' => 'Kepala Sekolah', 'login' => 'kepsek@aksentra.ac.id', 'pass' => 'password'],
-                    ['label' => 'Guru / Pengajar', 'login' => 'dosen@aksentra.ac.id', 'pass' => 'password'],
+                    ['label' => 'Administrator', 'login' => 'admin@aksentra.sch.id', 'pass' => 'password'],
+                    ['label' => 'Kepala Sekolah', 'login' => 'kepsek@aksentra.sch.id', 'pass' => 'password'],
+                    ['label' => 'Guru', 'login' => 'guru@aksentra.sch.id', 'pass' => 'password'],
                     ['label' => 'Siswa (NIS)', 'login' => '20260001', 'pass' => '123456'],
-                    ['label' => 'Orang Tua', 'login' => 'orangtua@aksentra.ac.id', 'pass' => 'password'],
-                    ['label' => 'Admin Akademik', 'login' => 'akademik@aksentra.ac.id', 'pass' => 'password'],
+                    ['label' => 'Orang Tua', 'login' => 'orangtua@aksentra.sch.id', 'pass' => 'password'],
+                    ['label' => 'Admin Akademik', 'login' => 'akademik@aksentra.sch.id', 'pass' => 'password'],
                 ] as $demo)
                     <button
                         type="button"

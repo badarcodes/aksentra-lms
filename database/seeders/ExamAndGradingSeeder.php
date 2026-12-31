@@ -21,7 +21,7 @@ class ExamAndGradingSeeder extends Seeder
 {
     public function run(): void
     {
-        $teacher = User::query()->where('email', 'dosen@aksentra.ac.id')->first()
+        $teacher = User::query()->where('email', 'guru@aksentra.sch.id')->first()
             ?? User::query()->first();
         $activeYear = AcademicYear::query()->where('is_active', true)->first();
         $activeSemester = Semester::query()->where('is_active', true)->first();

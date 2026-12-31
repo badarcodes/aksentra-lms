@@ -21,10 +21,10 @@ class LmsSeeder extends Seeder
 {
     public function run(): void
     {
-        // Hubungkan akun demo dosen & mahasiswa dengan data akademik Staff & Student
-        $teacherUser = User::query()->where('email', 'dosen@aksentra.ac.id')->first();
-        $studentUser = User::query()->where('email', 'mahasiswa@aksentra.ac.id')->first();
-        $adminUser = User::query()->where('email', 'admin@aksentra.ac.id')->first();
+        // Hubungkan akun demo guru & siswa dengan data akademik Staff & Student
+        $teacherUser = User::query()->where('email', 'guru@aksentra.sch.id')->first();
+        $studentUser = User::query()->where('email', 'siswa@aksentra.sch.id')->first();
+        $adminUser = User::query()->where('email', 'admin@aksentra.sch.id')->first();
 
         $hendra = Staff::query()->where('employee_number', '198405122010011001')->first();
         if ($teacherUser && $hendra && ! $hendra->user_id) {

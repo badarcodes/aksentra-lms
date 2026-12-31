@@ -43,11 +43,11 @@ class AttendanceCalendarCommunicationTest extends TestCase
     public function test_five_distinct_role_dashboards_render_properly(): void
     {
         $expectations = [
-            'admin@aksentra.ac.id' => 'Dashboard Administrator',
-            'kepsek@aksentra.ac.id' => 'Dashboard Kepala Sekolah',
-            'dosen@aksentra.ac.id' => 'Dashboard Guru / Pengajar',
-            'mahasiswa@aksentra.ac.id' => 'Dashboard Siswa',
-            'orangtua@aksentra.ac.id' => 'Dashboard Orang Tua / Wali',
+            'admin@aksentra.sch.id' => 'Dashboard Administrator',
+            'kepsek@aksentra.sch.id' => 'Dashboard Kepala Sekolah',
+            'guru@aksentra.sch.id' => 'Dashboard Guru / Pengajar',
+            'siswa@aksentra.sch.id' => 'Dashboard Siswa',
+            'orangtua@aksentra.sch.id' => 'Dashboard Orang Tua / Wali',
         ];
 
         foreach ($expectations as $email => $badge) {
@@ -62,7 +62,7 @@ class AttendanceCalendarCommunicationTest extends TestCase
 
     public function test_daily_subject_and_teacher_attendance_recording_and_recap(): void
     {
-        $teacher = User::query()->where('email', 'dosen@aksentra.ac.id')->firstOrFail();
+        $teacher = User::query()->where('email', 'guru@aksentra.sch.id')->firstOrFail();
         $classroom = Classroom::query()->where('code', 'X-A-26')->firstOrFail();
         $subject = Subject::query()->where('code', 'MTK-10')->firstOrFail();
         $student = Student::query()->where('nis', '20260001')->firstOrFail();
@@ -120,8 +120,8 @@ class AttendanceCalendarCommunicationTest extends TestCase
 
     public function test_calendar_and_announcements_with_notifications(): void
     {
-        $principal = User::query()->where('email', 'kepsek@aksentra.ac.id')->firstOrFail();
-        $parent = User::query()->where('email', 'orangtua@aksentra.ac.id')->firstOrFail();
+        $principal = User::query()->where('email', 'kepsek@aksentra.sch.id')->firstOrFail();
+        $parent = User::query()->where('email', 'orangtua@aksentra.sch.id')->firstOrFail();
         $this->actingAs($principal);
 
         // Create calendar event
@@ -155,7 +155,7 @@ class AttendanceCalendarCommunicationTest extends TestCase
 
     public function test_parent_portal_strictly_restricts_access_to_linked_children_only(): void
     {
-        $parent = User::query()->where('email', 'orangtua@aksentra.ac.id')->firstOrFail();
+        $parent = User::query()->where('email', 'orangtua@aksentra.sch.id')->firstOrFail();
         $linkedChild = Student::query()->where('nis', '20260001')->firstOrFail();
         $otherChild = Student::query()->where('nis', '20260002')->firstOrFail();
 

@@ -51,8 +51,8 @@ class ExamGradingReportTest extends TestCase
             ExamAndGradingSeeder::class,
         ]);
 
-        $this->teacher = User::query()->where('email', 'dosen@aksentra.ac.id')->firstOrFail();
-        $this->student = User::query()->where('email', 'mahasiswa@aksentra.ac.id')->firstOrFail();
+        $this->teacher = User::query()->where('email', 'guru@aksentra.sch.id')->firstOrFail();
+        $this->student = User::query()->where('email', 'siswa@aksentra.sch.id')->firstOrFail();
         $this->exam = Exam::query()->firstOrFail();
     }
 
